@@ -36,6 +36,38 @@
   text-transform: uppercase;
 }
 
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.rating-star {
+  font-style: normal;
+  color: var(--color-line);
+}
+
+.rating-star.is-full {
+  color: var(--color-accent);
+}
+
+.rating-star.is-half {
+  background: linear-gradient(90deg, var(--color-accent) 50%, var(--color-line) 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rating-value {
+  margin-left: 0.35rem;
+}
+
+.meta-rating {
+  border-color: var(--color-accent);
+}
+
 .feed-title {
   margin-bottom: 0.95rem;
   font-size: clamp(1.9rem, 3.5vw, 2rem);

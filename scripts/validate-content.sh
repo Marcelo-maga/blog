@@ -62,6 +62,13 @@ function load_indexes(path, fields, title, slug, file) {
         sub(/^title:[[:space:]]*/, "", line)
         title = trim(line)
       }
+      if (in_frontmatter && line ~ /^nota:/) {
+        sub(/^nota:[[:space:]]*/, "", line)
+        rating = trim(line)
+        sub(/,/, ".", rating)
+        if (rating != "" && rating !~ /^([0-4](\.[05])?|5(\.0)?)$/)
+          report(path, 1, "nota invalida: " rating " (use 0 a 5, de 0,5 em 0,5)")
+      }
       if (in_frontmatter && line ~ /^slug:[[:space:]]*/) {
         sub(/^slug:[[:space:]]*/, "", line)
         slug = trim(line)

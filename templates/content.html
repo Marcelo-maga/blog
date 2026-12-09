@@ -56,6 +56,14 @@
         {% if content.date %}
         <span class="article-date">{{ content.date | date(format="%Y.%m.%d") }}</span>
         {% endif %}
+        {% if content.extra and content.extra.nota %}
+        {% set nota = content.extra.nota | float %}
+        {% set nota_label = content.extra.nota | replace(from=".0", to="") | replace(from=".", to=",") %}
+        <span class="rating article-rating" role="img" aria-label="Nota {{ nota_label }} de 5">
+          {% for i in range(start=1, end=6) %}<i class="rating-star{% if nota >= i %} is-full{% elif nota >= i - 0.5 %} is-half{% endif %}" aria-hidden="true">★</i>{% endfor %}
+          <b class="rating-value">{{ nota_label }}/5</b>
+        </span>
+        {% endif %}
         <span data-reading-time>{% if reading_time < 1 %}1{% else %}{{ reading_time }}{% endif %} MIN LEITURA</span>
       </div>
       <a class="article-author-mini" href="{{url_for(path='about.html')}}" rel="author">

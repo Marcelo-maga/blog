@@ -87,6 +87,30 @@ find "$CONTENT_ROOT" -type f -name '*.md' -print | while IFS= read -r note; do
     }
     {
       line = $0
+      sub(/\r$/, "", line)
+      if (NR == 1 && line == "---") {
+        frontmatter = 1
+        print line
+        next
+      }
+      if (frontmatter) {
+        if (line == "---") frontmatter = 0
+        else if (line ~ /^nota:/) {
+          # Obsidian usa propriedades planas; o Marmite so repassa "extra" ao template.
+          value = line
+          sub(/^nota:[[:space:]]*/, "", value)
+          gsub(/^["\047]|["\047][[:space:]]*$/, "", value)
+          sub(/[[:space:]]+$/, "", value)
+          sub(/,/, ".", value)
+          if (value != "") {
+            print "extra:"
+            print "  nota: \"" value "\""
+          }
+          next
+        }
+        print line
+        next
+      }
       if (line ~ /^[[:space:]]*(```|~~~)/) {
         fenced = !fenced
         print line

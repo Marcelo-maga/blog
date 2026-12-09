@@ -133,6 +133,14 @@ to="") | replace(from=".html", to="") %} {% endif %} {% if is_archive_index %}
             >{{ tag | upper | replace(from=" ", to="_") }}</span
           >
           {% endfor %}
+          {% if content.extra and content.extra.nota %}
+          {% set nota = content.extra.nota | float %}
+          {% set nota_label = content.extra.nota | replace(from=".0", to="") | replace(from=".", to=",") %}
+          <span class="meta-chip rating meta-rating" role="img" aria-label="Nota {{ nota_label }} de 5">
+            {% for i in range(start=1, end=6) %}<i class="rating-star{% if nota >= i %} is-full{% elif nota >= i - 0.5 %} is-half{% endif %}" aria-hidden="true">★</i>{% endfor %}
+            <b class="rating-value">{{ nota_label }}</b>
+          </span>
+          {% endif %}
         </div>
       </div>
       <h2 class="feed-title p-name">
